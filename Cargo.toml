@@ -1,0 +1,40 @@
+[package]
+name = "tauri-plugin-datacircle"
+version = "0.1.0"
+authors = ["Wayne Hamadi"]
+description = "Tauri plugin for Datacircle's open API. Find the best GTM APIs. No API key needed."
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+repository = "https://github.com/waynehamadi/tauri-plugin-datacircle"
+homepage = "https://datacircle.dev"
+readme = "README.md"
+keywords = ["tauri", "tauri-plugin", "gtm", "api", "datacircle"]
+categories = ["gui", "api-bindings"]
+exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules", "/.github", "/tests-js"]
+links = "tauri-plugin-datacircle"
+
+[features]
+default = ["rustls"]
+# The TLS of the calls to Datacircle's API, as reqwest's own features name them.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+bytes = "1"
+# gzip: every reqwest client of the app asks for packed answers and unpacks them, as some pass 10 MB whole.
+reqwest = { version = "0.13", default-features = false, features = ["charset", "gzip", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+# raw_value: a command answers the webview with the API's JSON as it came, its keys in their order.
+serde_json = { version = "1", features = ["raw_value"] }
+tauri = { version = "2", default-features = false }
+tokio = { version = "1", features = ["time"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }
+
+[dev-dependencies]
+axum = { version = "0.8", features = ["tokio", "http1"] }
+flate2 = "1"
+tauri = { version = "2", default-features = false, features = ["test"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time"] }

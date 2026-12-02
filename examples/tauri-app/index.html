@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Best GTM APIs</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Best GTM APIs</h1>
+      <label>API <select id="api"></select></label>
+      <table id="best"></table>
+      <form id="search">
+        <input id="query" placeholder="A provider or a plan, as bright data" />
+        <button type="submit">Search</button>
+      </form>
+      <table id="found"></table>
+      <p id="error" role="alert"></p>
+      <p class="credit">Data from <a href="https://datacircle.dev" data-open>Datacircle</a></p>
+    </main>
+  </body>
+</html>

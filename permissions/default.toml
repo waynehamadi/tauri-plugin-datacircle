@@ -1,0 +1,5 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Allows the four calls of Datacircle's open API: every API, who is best for one, the plan search and a provider."
+permissions = ["allow-list-apis", "allow-best-plans", "allow-search-plans", "allow-provider"]
